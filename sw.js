@@ -43,25 +43,37 @@ self.addEventListener('push', (event) => {
   );
 });
 
+// 2026-12-24: el destino se apunta (Cache API) por si la página se recarga y pierde el mensaje; lo recoge src/notifTarget.js. Solo la dirección y el id del aviso.
+async function saveTarget(target) {
+  try {
+    const cache = await caches.open('cl-notif-target');
+    await cache.put('/__cl_notif_target', new Response(JSON.stringify(target), { headers: { 'Content-Type': 'application/json' } }));
+  } catch (_) {}
+}
+
 // Al tocar la notificación estilo WhatsApp en el móvil, enfoca o abre la app en la pestaña indicada (ej. /?admin_tab=requests)
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const rawUrl = (event.notification.data && event.notification.data.url) || '/';
   const absoluteTargetUrl = new URL(rawUrl, self.location.origin).href;
+  const at = Date.now();
+  const target = { id: `sw-${at}`, at, url: rawUrl, tag: event.notification.tag || '' };
+  const message = { type: 'CL_NOTIFICATION_CLICK', ...target };
 
   event.waitUntil(
     (async () => {
+      await saveTarget(target);
       try {
         const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         for (const client of clientList) {
           try {
-            client.postMessage({ type: 'CL_NOTIFICATION_CLICK', url: rawUrl });
+            client.postMessage(message);
           } catch (_) {}
           if ('focus' in client) {
             try {
               const focused = await client.focus();
               try {
-                client.postMessage({ type: 'CL_NOTIFICATION_CLICK', url: rawUrl });
+                client.postMessage(message);
               } catch (_) {}
               if (focused) return focused;
             } catch (_) {}
