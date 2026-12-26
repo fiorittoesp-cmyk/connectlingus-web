@@ -2,6 +2,8 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <!-- cl-csp (2026-12-26): lo que la app puede cargar y con quién puede hablar. Si se cambia el script de abajo o se usa un sitio nuevo, rehacerla (guiones/hacer_web.mjs de seguridad_3; la vigila src/csp.test.js). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KQHg6ZDMGYHYDlLKLmFCNhRzPEpyfrkI+Ft4NVw7sG8=' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://mptjsagdfpctawpbiilb.supabase.co; font-src 'self' data:; connect-src 'self' data: blob: https://mptjsagdfpctawpbiilb.supabase.co wss://mptjsagdfpctawpbiilb.supabase.co https://push.connectlingus.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://connect-lingus-37c29.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'" />
     <link rel="icon" href="/favicon.ico?v=12" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=12" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=12" />
@@ -20,6 +22,8 @@
     <title>Connect Lingus Community</title>
     <style>html,body{color:#f8fafc;background-color:#161616;margin:0;padding:0}body,button,input,select,textarea,h1,h2,h3,h4,p,span,div{font-family:Figtree,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif}#cl-boot-loader{z-index:999999;color:#fff;text-align:center;box-sizing:border-box;background:#161616;flex-direction:column;justify-content:center;align-items:center;gap:14px;width:100%;height:100dvh;padding:24px;display:flex;position:fixed;inset:0}@keyframes cl-spin{to{transform:rotate(360deg)}}</style>
     <script>
+      // cl-marco (2026-12-26): si otra web mete la app dentro de un marco, no se enseña (evita que alguien haga pulsar botones sin saberlo).
+      if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location.href = window.location.href; } catch (_) {} }
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
       // cl-sanitize-start
       // Los enlaces de correo, de invitado y el retorno de Google llevan un secreto en la URL (?token=, ?signup_token=, #guest=, #access_token=…).
@@ -45,7 +49,7 @@
         sanitize_properties: clSanitizeProperties
       });
     </script>
-    <script type="module" crossorigin src="/assets/index-CKysR3Qe.js"></script>
+    <script type="module" crossorigin src="/assets/index-CDaDv3pM.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BvXGY6rE.js">
     <link rel="stylesheet" crossorigin href="/assets/index-ZOY9ksqk.css">
