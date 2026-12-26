@@ -54,7 +54,9 @@ async function saveTarget(target) {
 // Al tocar la notificación estilo WhatsApp en el móvil, enfoca o abre la app en la pestaña indicada (ej. /?admin_tab=requests)
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const rawUrl = (event.notification.data && event.notification.data.url) || '/';
+  // 2026-12-26 (seguridad): un aviso solo abre la propia app. Si la dirección, ya resuelta, lleva a otra web, se abre Inicio.
+  let rawUrl = (event.notification.data && event.notification.data.url) || '/';
+  try { if (new URL(rawUrl, self.location.origin).origin !== self.location.origin) rawUrl = '/'; } catch (_) { rawUrl = '/'; }
   const absoluteTargetUrl = new URL(rawUrl, self.location.origin).href;
   const at = Date.now();
   const target = { id: `sw-${at}`, at, url: rawUrl, tag: event.notification.tag || '' };
