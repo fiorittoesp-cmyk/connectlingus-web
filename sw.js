@@ -3,7 +3,7 @@
 //   · Lo guardado es de UNA versión entera: la lista la hace la compilación (offline.json) y la página guardada se cambia solo cuando están todos sus ficheros.
 //   · No toca nada más: ni la base de datos, ni los vídeos, ni /index.html?vc=… (con lo que la app mira si hay versión nueva).
 //   · El mapa de la excursión (src/routes/tripMap.js) se borra solo cuando caduca: al abrir la app o al llegar cualquier notificación.
-const APP = 'cl-app-v1'; const MAP = 'cl-map-v1'; const SHELL = '/__app'; const META = '/__meta'; const PAGE_MS = 4000;
+const APP = 'cl-app-v1'; const MAP = 'cl-map-v1'; const SHELL = '/__app'; const META = '/__meta'; const PAGE_MS = 1500;
 
 self.addEventListener('install', () => {
   self.skipWaiting();

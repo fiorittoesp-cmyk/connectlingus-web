@@ -1,0 +1,1 @@
+var e=new Map;function t(t,n){if(!n?.timeZone)return new Intl.DateTimeFormat(t,n);let r=`${t}|${JSON.stringify(n)}`,i=e.get(r);return i||(i=new Intl.DateTimeFormat(t,n),e.set(r,i)),i}export{t};
